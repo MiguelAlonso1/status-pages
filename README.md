@@ -57,3 +57,7 @@ For real use:
 `asOf` at the top of the file is the date the data was last reviewed.
 
 For agents that keep these pages up to date, see [AGENTS.md](AGENTS.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
