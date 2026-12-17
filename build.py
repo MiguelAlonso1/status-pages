@@ -1,7 +1,6 @@
 """Build the two status pages from data.json and config.json.
 
-    templates/all.html   -> dist/index.html  (all items, tabs and filters)
-    templates/today.html -> dist/today.html  (today only)
+    templates/page.html -> dist/index.html  (one page with two views: Today and All items)
 
 Usage:  python build.py            (uses data.json + config.json, falls back to the sample/example files)
         python build.py --sample   (always uses data.sample.json + config.example.json)
@@ -42,24 +41,20 @@ esc = lambda s: str(s).replace("&", "&amp;").replace("<", "&lt;").replace('"', "
 
 out_dir = here / "dist"
 out_dir.mkdir(exist_ok=True)
-pages = (("all.html", "index.html", cfg["title"], cfg.get("searchAll", "")),
-         ("today.html", "today.html", cfg.get("todayTitle", "Today"), cfg.get("searchToday", "")))
-for src, out, title, search in pages:
-    html = (here / "templates" / src).read_text(encoding="utf-8")
-    for token, value in {
-        "@@DATA@@": safe(data),
-        "@@CONFIG@@": safe({"apps": cfg["apps"], "workItemUrl": cfg.get("workItemUrl", "#{id}")}),
-        "@@TITLE@@": esc(title),
-        "@@ORG@@": esc(cfg.get("org", "")),
-        "@@SEARCH@@": esc(search),
-        "@@ALL_URL@@": esc(cfg.get("allUrl", "index.html")),
-        "@@TODAY_URL@@": esc(cfg.get("todayUrl", "today.html")),
-        "@@AVATAR_IMG@@": f'<img src="{avatar}" alt="" width="40" height="40">' if avatar else "",
-        "@@ICON_LINK@@": f'<link rel="icon" type="image/png" href="{icon}">' if icon else "",
-    }.items():
-        html = html.replace(token, value)
-    if "@@" in html:
-        sys.exit(f"{src}: a placeholder was not filled")
-    (out_dir / out).write_text(html, encoding="utf-8")
-print(f"dist/index.html + dist/today.html: {len(data['items'])} items, as of {data['asOf']} "
-      f"({data_file.name}, {config_file.name})")
+html = (here / "templates" / "page.html").read_text(encoding="utf-8")
+page_cfg = {k: cfg[k] for k in ("title", "todayTitle", "apps", "workItemUrl") if k in cfg}
+page_cfg.setdefault("workItemUrl", "#{id}")
+for token, value in {
+    "@@DATA@@": safe(data),
+    "@@CONFIG@@": safe(page_cfg),
+    "@@TITLE@@": esc(cfg["title"]),
+    "@@ORG@@": esc(cfg.get("org", "")),
+    "@@SEARCH@@": esc(cfg.get("search", "")),
+    "@@AVATAR_IMG@@": f'<img src="{avatar}" alt="" width="40" height="40">' if avatar else "",
+    "@@ICON_LINK@@": f'<link rel="icon" type="image/png" href="{icon}">' if icon else "",
+}.items():
+    html = html.replace(token, value)
+if "@@" in html:
+    sys.exit("templates/page.html: a placeholder was not filled")
+(out_dir / "index.html").write_text(html, encoding="utf-8")
+print(f"dist/index.html: {len(data['items'])} items, as of {data['asOf']} ({data_file.name}, {config_file.name})")

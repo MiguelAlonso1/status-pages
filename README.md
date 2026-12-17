@@ -1,21 +1,26 @@
 # Status pages
 
-Two small, self-contained HTML pages that show a team's open work at a glance:
+One small, self-contained HTML page that shows a team's open work at a glance, with two views:
 
-- **All items** (`dist/index.html`): tiles per state, tabs (All open, Blocked, Waiting, Next up, In progress,
-  Planned, Done, Everything), more filters (app, dates, search, states) and "Copy as bullets".
-- **Today** (`dist/today.html`): what is overdue, due today, due next work day, blocked, waiting on others,
-  in progress, next up and done today, one tab at a time.
+- **Today** (`#today`, the default): what is overdue, due today, due next work day, blocked, waiting on others,
+  in progress, next up and done today, one tab at a time, with an app filter.
+- **All items** (`#all`): tiles per state, tabs (All open, Blocked, Waiting, Next up, In progress, Planned, Done,
+  Everything), more filters (app, work type, dates, search, states) and "Copy as bullets".
 
 I created this for personal use, to keep track of my own work across several apps and to prepare for
-stand-up and check-in meetings. I host the pages as private claude.ai artifacts, but they are plain HTML files
-and open in any browser.
+stand-up and check-in meetings. I host the page as a private claude.ai artifact, but it is a plain HTML file
+and opens in any browser.
 
 ## Features
 
-- One JSON file (`data.json`) holds every item; a small Python script fills two HTML templates with it.
-- Each page is a single file: styles, script, data and the optional photo are all inside it.
-- Clickable count tiles, tabs (zero counts are disabled), sticky tab bar, "Back to top" button.
+- One JSON file (`data.json`) holds every item; a small Python script fills one HTML template with it.
+- The page is a single file: styles, script, data and the optional photo are all inside it.
+- Today / All items switch at the top; the view is in the address (`#today`, `#all`) and remembered.
+- Each app has its own color (card stripe, app chip, filter dot, section heading), set in `config.json`.
+- Each item has a work type (Mockup, New page, DB script, Security scan, Pipeline, Deploy and so on) shown as a
+  chip with an icon, and a Work type filter.
+- Icons on the view switch, tiles and tabs; clickable count tiles; zero counts are disabled; sticky tab bar;
+  "Back to top" button.
 - Light / Dark / System theme switch with sun, moon and monitor icons; the choice is remembered.
 - Keyboard friendly (arrow keys move between tabs) and readable at phone width.
 - No framework and no build tools beyond Python 3. Fonts come from Google Fonts.
@@ -26,12 +31,13 @@ and open in any browser.
 python build.py --sample        # builds dist/ from data.sample.json + config.example.json
 ```
 
-Open `dist/index.html` and `dist/today.html` in a browser.
+Open `dist/index.html` in a browser.
 
 For real use:
 
 1. Copy `config.example.json` to `config.json` and set the title, the line under the photo, the apps and the
-   work-item link pattern (`{id}` is replaced by the item number).
+   work-item link pattern (`{id}` is replaced by the item number). Each app has a `color` pair:
+   `[light mode, dark mode]`; keep at least 4.5:1 contrast for the chip text.
 2. Copy `data.sample.json` to `data.json` and replace the items with your own.
 3. Optional: put a small square photo next to `build.py` as `me-avatar.jpg` (about 160 px) and `me-icon.png`
    (about 64 px, the page icon).
@@ -45,6 +51,7 @@ For real use:
 |---|---|
 | `app` | One of the `key` values in `config.json` `apps` (`All` = cross-app) |
 | `title` | Short description |
+| `kind` | Work type label, for example `Mockup`, `New page`, `UI change`, `Bug fix`, `DB script`, `Security scan`, `Deploy`, `Pipeline`, `Config`, `Upgrade`, `Docs`, `Follow-up`, `Report`, `Research` |
 | `status` | `blocked`, `waiting`, `next`, `in-progress`, `planned` or `done` |
 | `waitingOn` | Who or what it waits on |
 | `due` | `YYYY-MM-DD` or empty |

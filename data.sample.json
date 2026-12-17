@@ -1,15 +1,244 @@
 {
   "asOf": "2026-01-14",
   "items": [
-    {"app": "Portal", "title": "Sign-in page times out on slow networks", "status": "in-progress", "waitingOn": "", "due": "2026-01-15", "ado": [1201], "refs": [], "lastUpdate": "2026-01-14", "closed": "", "done": "Found the slow call; fix on a branch", "next": "Test on the dev site", "notes": ""},
-    {"app": "Portal", "title": "New profile settings screen", "status": "next", "waitingOn": "", "due": "2026-01-16", "ado": [1188, 1189], "refs": [], "lastUpdate": "2026-01-13", "closed": "", "done": "Mockups in light and dark mode", "next": "Build the form", "notes": ""},
-    {"app": "Portal", "title": "Accessibility review of the home page", "status": "planned", "waitingOn": "", "due": "", "ado": [], "refs": [], "lastUpdate": "2026-01-10", "closed": "", "done": "", "next": "Run axe on desktop and phone width", "notes": ""},
-    {"app": "Billing", "title": "Invoice export to CSV", "status": "waiting", "waitingOn": "Finance team (column list)", "due": "", "ado": [1150], "refs": ["TICKET-482"], "lastUpdate": "2026-01-12", "closed": "", "done": "Draft export ready", "next": "Add the columns finance asks for", "notes": "Asked 1/12"},
-    {"app": "Billing", "title": "Production deploy request", "status": "blocked", "waitingOn": "Security scan", "due": "", "ado": [1160], "refs": ["REQ-0091"], "lastUpdate": "2026-01-13", "closed": "", "done": "Scan requested", "next": "Submit the deploy request when the scan passes", "notes": ""},
-    {"app": "Billing", "title": "Fix rounding in tax totals", "status": "done", "waitingOn": "", "due": "", "ado": [1149], "refs": [], "lastUpdate": "2026-01-14", "closed": "2026-01-14", "done": "Fixed and checked on the dev site", "next": "", "notes": ""},
-    {"app": "Reports", "title": "Monthly usage dashboard", "status": "in-progress", "waitingOn": "", "due": "", "ado": [1170], "refs": [], "lastUpdate": "2026-01-14", "closed": "", "done": "Part 1 shown at the weekly meeting", "next": "Part 2: filters by team", "notes": ""},
-    {"app": "Reports", "title": "Old report links cleanup", "status": "planned", "waitingOn": "", "due": "2026-02-01", "ado": [], "refs": [], "lastUpdate": "2026-01-08", "closed": "", "done": "", "next": "List the links still in use", "notes": ""},
-    {"app": "All", "title": "Upgrade the UI library in all apps", "status": "in-progress", "waitingOn": "", "due": "", "ado": [1100, 1101, 1102], "refs": [], "lastUpdate": "2026-01-14", "closed": "", "done": "Portal and Billing upgraded on branches", "next": "Reports; then test each app", "notes": ""},
-    {"app": "All", "title": "Weekly notes for the team meeting", "status": "done", "waitingOn": "", "due": "", "ado": [], "refs": [], "lastUpdate": "2026-01-14", "closed": "2026-01-14", "done": "Sent", "next": "", "notes": ""}
+    {
+      "app": "Portal",
+      "title": "Sign-in page times out on slow networks",
+      "status": "in-progress",
+      "waitingOn": "",
+      "due": "2026-01-15",
+      "ado": [
+        1201
+      ],
+      "refs": [],
+      "lastUpdate": "2026-01-14",
+      "closed": "",
+      "done": "Found the slow call; fix on a branch",
+      "next": "Test on the dev site",
+      "notes": "",
+      "kind": "Bug fix"
+    },
+    {
+      "app": "Portal",
+      "title": "Mockups for the new help center",
+      "status": "next",
+      "kind": "Mockup",
+      "waitingOn": "",
+      "due": "",
+      "ado": [
+        1210
+      ],
+      "refs": [],
+      "lastUpdate": "2026-01-14",
+      "closed": "",
+      "done": "",
+      "next": "Light and dark versions",
+      "notes": ""
+    },
+    {
+      "app": "Portal",
+      "title": "New profile settings screen",
+      "status": "next",
+      "waitingOn": "",
+      "due": "2026-01-16",
+      "ado": [
+        1188,
+        1189
+      ],
+      "refs": [],
+      "lastUpdate": "2026-01-13",
+      "closed": "",
+      "done": "Mockups in light and dark mode",
+      "next": "Build the form",
+      "notes": "",
+      "kind": "New page"
+    },
+    {
+      "app": "Portal",
+      "title": "Accessibility review of the home page",
+      "status": "planned",
+      "waitingOn": "",
+      "due": "",
+      "ado": [],
+      "refs": [],
+      "lastUpdate": "2026-01-10",
+      "closed": "",
+      "done": "",
+      "next": "Run axe on desktop and phone width",
+      "notes": "",
+      "kind": "UI change"
+    },
+    {
+      "app": "Billing",
+      "title": "Invoice export to CSV",
+      "status": "waiting",
+      "waitingOn": "Finance team (column list)",
+      "due": "",
+      "ado": [
+        1150
+      ],
+      "refs": [
+        "TICKET-482"
+      ],
+      "lastUpdate": "2026-01-12",
+      "closed": "",
+      "done": "Draft export ready",
+      "next": "Add the columns finance asks for",
+      "notes": "Asked 1/12",
+      "kind": "Report"
+    },
+    {
+      "app": "Billing",
+      "title": "Production deploy request",
+      "status": "blocked",
+      "waitingOn": "Security scan",
+      "due": "",
+      "ado": [
+        1160
+      ],
+      "refs": [
+        "REQ-0091"
+      ],
+      "lastUpdate": "2026-01-13",
+      "closed": "",
+      "done": "Scan requested",
+      "next": "Submit the deploy request when the scan passes",
+      "notes": "",
+      "kind": "Deploy"
+    },
+    {
+      "app": "Billing",
+      "title": "Fix rounding in tax totals",
+      "status": "done",
+      "waitingOn": "",
+      "due": "",
+      "ado": [
+        1149
+      ],
+      "refs": [],
+      "lastUpdate": "2026-01-14",
+      "closed": "2026-01-14",
+      "done": "Fixed and checked on the dev site",
+      "next": "",
+      "notes": "",
+      "kind": "Bug fix"
+    },
+    {
+      "app": "Reports",
+      "title": "Monthly usage dashboard",
+      "status": "in-progress",
+      "waitingOn": "",
+      "due": "",
+      "ado": [
+        1170
+      ],
+      "refs": [],
+      "lastUpdate": "2026-01-14",
+      "closed": "",
+      "done": "Part 1 shown at the weekly meeting",
+      "next": "Part 2: filters by team",
+      "notes": "",
+      "kind": "New page"
+    },
+    {
+      "app": "Reports",
+      "title": "Old report links cleanup",
+      "status": "planned",
+      "waitingOn": "",
+      "due": "2026-02-01",
+      "ado": [],
+      "refs": [],
+      "lastUpdate": "2026-01-08",
+      "closed": "",
+      "done": "",
+      "next": "List the links still in use",
+      "notes": "",
+      "kind": "Backlog"
+    },
+    {
+      "app": "All",
+      "title": "Upgrade the UI library in all apps",
+      "status": "in-progress",
+      "waitingOn": "",
+      "due": "",
+      "ado": [
+        1100,
+        1101,
+        1102
+      ],
+      "refs": [],
+      "lastUpdate": "2026-01-14",
+      "closed": "",
+      "done": "Portal and Billing upgraded on branches",
+      "next": "Reports; then test each app",
+      "notes": "",
+      "kind": "Upgrade"
+    },
+    {
+      "app": "All",
+      "title": "Weekly notes for the team meeting",
+      "status": "done",
+      "waitingOn": "",
+      "due": "",
+      "ado": [],
+      "refs": [],
+      "lastUpdate": "2026-01-14",
+      "closed": "2026-01-14",
+      "done": "Sent",
+      "next": "",
+      "notes": "",
+      "kind": "Follow-up"
+    },
+    {
+      "app": "Billing",
+      "title": "Nightly invoice cleanup job",
+      "status": "planned",
+      "kind": "DB script",
+      "waitingOn": "",
+      "due": "",
+      "ado": [],
+      "refs": [],
+      "lastUpdate": "2026-01-12",
+      "closed": "",
+      "done": "",
+      "next": "Write the script and a rollback",
+      "notes": ""
+    },
+    {
+      "app": "All",
+      "title": "Build pipelines for all apps",
+      "status": "planned",
+      "kind": "Pipeline",
+      "waitingOn": "",
+      "due": "",
+      "ado": [
+        1300
+      ],
+      "refs": [],
+      "lastUpdate": "2026-01-09",
+      "closed": "",
+      "done": "",
+      "next": "Start with Portal",
+      "notes": ""
+    },
+    {
+      "app": "Billing",
+      "title": "Security scan of the test site",
+      "status": "waiting",
+      "kind": "Security scan",
+      "waitingOn": "Security team",
+      "due": "",
+      "ado": [
+        1161
+      ],
+      "refs": [
+        "REQ-0090"
+      ],
+      "lastUpdate": "2026-01-13",
+      "closed": "",
+      "done": "Requested",
+      "next": "Fix anything the scan finds",
+      "notes": ""
+    }
   ]
 }

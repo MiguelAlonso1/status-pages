@@ -3,14 +3,43 @@
   "todayTitle": "Today",
   "org": "My team · Your Name",
   "apps": [
-    { "key": "Portal", "name": "Customer portal" },
-    { "key": "Billing", "name": "Billing service" },
-    { "key": "Reports", "name": "Reports" },
-    { "key": "All", "name": "Cross-app" }
+    {
+      "key": "Portal",
+      "short": "Portal",
+      "name": "Customer portal",
+      "color": [
+        "#1d4ed8",
+        "#93c5fd"
+      ]
+    },
+    {
+      "key": "Billing",
+      "short": "Billing",
+      "name": "Billing service",
+      "color": [
+        "#115e59",
+        "#5eead4"
+      ]
+    },
+    {
+      "key": "Reports",
+      "short": "Reports",
+      "name": "Reports",
+      "color": [
+        "#7e22ce",
+        "#d8b4fe"
+      ]
+    },
+    {
+      "key": "All",
+      "short": "Cross-app",
+      "name": "Cross-app",
+      "color": [
+        "#475569",
+        "#cbd5e1"
+      ]
+    }
   ],
   "workItemUrl": "https://example.com/workitems/{id}",
-  "allUrl": "index.html",
-  "todayUrl": "today.html",
-  "searchAll": "A status board for a small team: pending, waiting and in-progress work by app, with due dates, what was done, the next step and links to the work items.",
-  "searchToday": "A one-day view of team work: what is overdue, due today, waiting on others, in progress and finished today."
+  "search": "A status board for a small team with a Today view and an All items view: overdue, due, waiting, in-progress and done work by app, with work types, due dates, next steps and links to the work items."
 }
