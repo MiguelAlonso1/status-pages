@@ -1,0 +1,16 @@
+{
+  "title": "Team status",
+  "todayTitle": "Today",
+  "org": "My team · Your Name",
+  "apps": [
+    { "key": "Portal", "name": "Customer portal" },
+    { "key": "Billing", "name": "Billing service" },
+    { "key": "Reports", "name": "Reports" },
+    { "key": "All", "name": "Cross-app" }
+  ],
+  "workItemUrl": "https://example.com/workitems/{id}",
+  "allUrl": "index.html",
+  "todayUrl": "today.html",
+  "searchAll": "A status board for a small team: pending, waiting and in-progress work by app, with due dates, what was done, the next step and links to the work items.",
+  "searchToday": "A one-day view of team work: what is overdue, due today, waiting on others, in progress and finished today."
+}

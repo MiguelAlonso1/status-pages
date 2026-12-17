@@ -1,0 +1,8 @@
+# Real data and personal settings stay local
+data.json
+config.json
+me-avatar.jpg
+me-icon.png
+# Build output
+dist/
+__pycache__/
